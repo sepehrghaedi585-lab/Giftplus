@@ -89,7 +89,10 @@ function go(t){tab=t;drawTabs();({profile:vProfile,orders:vOrders,market:vMarket
 function closeSheet(){$('#sheet').style.display='none';$('#bg').style.display='none'}
 function openSheet(h){$('#sheet').innerHTML=h;$('#sheet').style.display='block';$('#bg').style.display='block';$('#sheet .x')&&($('#sheet .x').onclick=closeSheet)}
 $('#bg').onclick=closeSheet;
-function send(o){if(tg&&tg.sendData){tg.sendData(JSON.stringify(o))}else{toast('این صفحه باید از داخل ربات باز بشه')}}
+function send(o){const bu=D&&D.bu;if(!bu){toast('این صفحه باید از داخل ربات باز بشه');return}
+  const p=o.a==='topup'?'ma_t':o.a==='buy'?'ma_b_'+String(o.s).replace(/[^A-Za-z0-9_-]/g,'').slice(0,50):'ma_r_'+o.k+'_'+o.d;
+  const u='https://t.me/'+bu+'?start='+p;
+  if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);setTimeout(()=>{try{tg.close()}catch(e){}},400)}else{location.href=u}}
 async function load(){
   const h=location.hash.replace(/^#d=/,'');if(!h)return false;
   try{let b=h.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
