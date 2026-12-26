@@ -110,7 +110,7 @@ function vProfile(){
   <div class="box bal"><span class="chip">تومان</span><div class="lab">موجودی کیف پول</div><div class="big">${fa(m.b)}</div>
   <button class="btn blue" id="top">＋ افزایش موجودی</button></div></div>
   <div class="box"><div class="rows"><div class="r"><span>تعداد سفارش‌ها</span><b>${fa(m.oc||0)}</b></div></div></div>
-  <div class="note">اطلاعات لحظه‌ی باز شدن مینی‌اپ نمایش داده می‌شه؛ برای بروزرسانی در ربات /app بزن.</div>`;
+  <div class="note">اطلاعات لحظه‌ی باز شدن مینی‌اپ نمایش داده می‌شه؛ برای بروزرسانی یک بار از چت ربات بیا بیرون و دوباره دکمه‌ی فروشگاه رو بزن.</div>`;
   $('#top').onclick=()=>send({a:'topup'})}
 function vOrders(){
   const o=D.or||[];
@@ -143,6 +143,6 @@ function rentSheet(i){
   dn.oninput=calc;document.querySelectorAll('#pre button').forEach(b=>b.onclick=()=>{dn.value=b.dataset.d;calc()});
   pay.onclick=()=>send({a:'rent',k:i.tok,d:days});calc()}
 drawTabs();
-load().then(ok=>{if(!ok){$('#view').innerHTML='<div class="box"><div class="err">مینی‌اپ رو از داخل ربات باز کن (دستور /app).</div></div>';return}go('profile')});
+load().then(ok=>{if(!ok){$('#view').innerHTML='<div class="box"><div class="err">اطلاعاتت هنوز آماده نشده. ربات رو استارت کن، چند ثانیه صبر کن، چت رو ببند و دوباره از دکمه‌ی «فروشگاه» باز کن.</div></div>';return}go('profile')});
 </script>
 </body></html>
